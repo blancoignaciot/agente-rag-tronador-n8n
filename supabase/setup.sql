@@ -44,3 +44,14 @@ begin
   limit match_count;
 end;
 $$;
+
+-- En los proyectos nuevos de Supabase, las tablas creadas por SQL no quedan
+-- accesibles automáticamente para la clave secreta (rol service_role) que usa n8n.
+grant usage on schema public to service_role;
+grant all on table public.documents to service_role;
+grant usage, select on sequence public.documents_id_seq to service_role;
+grant execute on function public.match_documents(vector, int, jsonb) to service_role;
+
+-- Seguridad: RLS activado. La clave publicable (anon) no puede leer la tabla;
+-- n8n usa la clave secreta, que no está sujeta a RLS.
+alter table public.documents enable row level security;
