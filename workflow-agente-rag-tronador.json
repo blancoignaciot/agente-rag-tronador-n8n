@@ -8,13 +8,13 @@
         "width": 1240,
         "color": 5
       },
-      "id": "d5388c6d-bd09-4ce4-8eb2-dd2e3e05cfd5",
+      "id": "72c831fb-d980-4870-9792-aad6e41dbb68",
       "name": "Nota 1",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -80,
-        -640
+        0,
+        176
       ]
     },
     {
@@ -24,13 +24,13 @@
         "width": 520,
         "color": 7
       },
-      "id": "71fec987-7192-4f2a-8bde-649f573b6f2e",
+      "id": "4b145321-3579-4166-b455-90feba14efc3",
       "name": "Nota 2",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -80,
-        0
+        0,
+        816
       ]
     },
     {
@@ -40,13 +40,13 @@
         "width": 900,
         "color": 6
       },
-      "id": "b0557f31-d49e-446d-852c-d2d8ee612c42",
+      "id": "fccaa872-5d99-4eee-bf07-d113ed5e00e3",
       "name": "Nota 3",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        480,
-        0
+        560,
+        816
       ]
     },
     {
@@ -56,13 +56,13 @@
         "width": 680,
         "color": 4
       },
-      "id": "5d8a85b9-df24-4e84-b7d6-f03b65237e48",
+      "id": "8aaaa4ad-bcf5-49aa-87b7-5be6771fe536",
       "name": "Nota 4",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1420,
-        0
+        1504,
+        816
       ]
     },
     {
@@ -72,24 +72,24 @@
         "width": 1700,
         "color": 3
       },
-      "id": "f0efa5ca-6c55-4770-9c9d-2264d214286c",
+      "id": "abb43a93-4578-4fa7-afb1-4820ce55399b",
       "name": "Nota 5",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2140,
-        -200
+        2224,
+        624
       ]
     },
     {
       "parameters": {},
-      "id": "d55d9c41-dcc4-41b3-8675-132150799971",
+      "id": "1572ebb6-9d4f-4541-a737-e3e75b7ade6d",
       "name": "Indexar base de conocimiento",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        0,
-        -400
+        80,
+        416
       ]
     },
     {
@@ -100,56 +100,43 @@
         "columns": {
           "column": [
             {
-              "name": "canal",
-              "type": "string"
+              "name": "canal"
             },
             {
-              "name": "session_id",
-              "type": "string"
+              "name": "session_id"
             },
             {
-              "name": "nombre",
-              "type": "string"
+              "name": "nombre"
             },
             {
-              "name": "contacto",
-              "type": "string"
+              "name": "contacto"
             },
             {
-              "name": "modelo_camioneta",
-              "type": "string"
+              "name": "modelo_camioneta"
             },
             {
-              "name": "producto_interes",
-              "type": "string"
+              "name": "producto_interes"
             },
             {
-              "name": "provincia",
-              "type": "string"
+              "name": "provincia"
             },
             {
-              "name": "nivel_interes",
-              "type": "string"
+              "name": "nivel_interes"
             },
             {
-              "name": "accion",
-              "type": "string"
+              "name": "accion"
             },
             {
-              "name": "motivo",
-              "type": "string"
+              "name": "motivo"
             },
             {
-              "name": "mensaje_cliente",
-              "type": "string"
+              "name": "mensaje_cliente"
             },
             {
-              "name": "respuesta_cliente",
-              "type": "string"
+              "name": "respuesta_cliente"
             },
             {
-              "name": "estado",
-              "type": "string"
+              "name": "estado"
             }
           ]
         },
@@ -157,13 +144,13 @@
           "createIfNotExists": true
         }
       },
-      "id": "c3508423-7757-41c0-884f-4950ad3626c9",
+      "id": "43f3acc4-3ba3-423c-8db3-37760ae9c6d3",
       "name": "Crear tabla de consultas",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        220,
-        -400
+        304,
+        416
       ]
     },
     {
@@ -179,13 +166,13 @@
           "timeout": 10000
         }
       },
-      "id": "4bb0e553-0ac6-4e86-b7bf-440c4d7a727b",
+      "id": "f8f3582f-585e-482c-a510-96b0b197a06c",
       "name": "Descargar base de conocimiento",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        440,
-        -400
+        528,
+        416
       ]
     },
     {
@@ -201,27 +188,39 @@
           "queryName": "match_documents"
         }
       },
-      "id": "af3456db-c297-4de6-8ea1-59d98414548d",
+      "id": "7e57e691-3f2b-4a7e-a9f2-514e8d21fe10",
       "name": "Guardar vectores en Supabase",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
       "typeVersion": 1.3,
       "position": [
-        700,
-        -400
-      ]
+        784,
+        416
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "FeUmUCEbKHR66ZRu",
+          "name": "Supabase account"
+        }
+      }
     },
     {
       "parameters": {
         "modelName": "embed-multilingual-v3.0"
       },
-      "id": "ad8347b1-8b2a-40d6-8453-9b8809407dae",
+      "id": "b5f1e394-7b62-4925-98a8-5c8dc6441963",
       "name": "Embeddings Cohere (ingesta)",
       "type": "@n8n/n8n-nodes-langchain.embeddingsCohere",
       "typeVersion": 1,
       "position": [
-        600,
-        -220
-      ]
+        688,
+        592
+      ],
+      "credentials": {
+        "cohereApi": {
+          "id": "fIbqRaQ11ESqIHCN",
+          "name": "Cohere account"
+        }
+      }
     },
     {
       "parameters": {
@@ -243,13 +242,13 @@
           }
         }
       },
-      "id": "9d304c04-3b8f-40fe-8b2d-34e0c338a4d3",
+      "id": "96c390df-c658-412d-8481-4526d9f8dfd6",
       "name": "Cargar documento",
       "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
       "typeVersion": 1.1,
       "position": [
-        800,
-        -220
+        880,
+        592
       ]
     },
     {
@@ -258,13 +257,13 @@
         "chunkOverlap": 120,
         "options": {}
       },
-      "id": "7b6ab1ef-d8eb-4715-b608-980d0a3b366e",
+      "id": "350d08f6-a1eb-4674-9f5b-cf31e69d4998",
       "name": "Dividir en fragmentos",
       "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
       "typeVersion": 1,
       "position": [
-        1000,
-        -220
+        1088,
+        592
       ]
     },
     {
@@ -273,15 +272,15 @@
           "responseMode": "lastNode"
         }
       },
-      "id": "10e8c35f-784c-4235-86fd-d70a62c5785b",
+      "id": "c5d07b15-9091-421a-91bd-b45456ccb466",
       "name": "Chat de prueba (simula WhatsApp)",
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.3,
       "position": [
-        0,
-        160
+        80,
+        976
       ],
-      "webhookId": "c14a46f4-dd04-4715-a3f2-699772a75093"
+      "webhookId": "1df837c7-3b03-40eb-a414-583c925ebb5f"
     },
     {
       "parameters": {
@@ -321,13 +320,13 @@
         },
         "options": {}
       },
-      "id": "85528cb7-52ca-4745-b9d3-d4e95f818089",
+      "id": "5b6f3fd3-6428-4c2a-9111-04490157a737",
       "name": "Normalizar chat",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        240,
-        160
+        320,
+        976
       ]
     },
     {
@@ -337,15 +336,15 @@
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "deac2609-f81d-4b1f-8b57-da1c5c9d93ab",
+      "id": "106f8fa9-df31-437c-b95b-2bd8e9acbb12",
       "name": "Formulario cotizador (webhook)",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
-        0,
-        460
+        80,
+        1280
       ],
-      "webhookId": "f6db53ec-fdec-4d50-8939-da79a829be5e"
+      "webhookId": "0d35f3e5-f0f5-4d71-9d30-e9e5ad25493f"
     },
     {
       "parameters": {
@@ -385,13 +384,13 @@
         },
         "options": {}
       },
-      "id": "8b61eb4f-8a5f-426d-963b-115807ff6d63",
+      "id": "b7e91276-29e2-4ce0-83bb-0f39913e1bb8",
       "name": "Normalizar formulario",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        240,
-        460
+        320,
+        1280
       ]
     },
     {
@@ -420,13 +419,13 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "c466a787-8059-43a6-bf9d-6897ab0f4372",
+      "id": "4a7e22e0-dd8e-432c-99b1-11e89137e22c",
       "name": "¿Mensaje válido?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        540,
-        300
+        624,
+        1120
       ]
     },
     {
@@ -442,13 +441,13 @@
           "timeout": 5000
         }
       },
-      "id": "6b9f79fa-f284-4489-8f74-5cc128fbc7f0",
+      "id": "0c925d77-f4e8-475a-8100-ba22c1537c56",
       "name": "Dólar oficial (DolarAPI)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        760,
-        220
+        848,
+        1040
       ],
       "onError": "continueRegularOutput"
     },
@@ -478,13 +477,13 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "540f7902-2bdd-4158-9ab7-1ec672468020",
+      "id": "b3aba4b2-0455-4201-b4f9-6c57338a0c54",
       "name": "¿API respondió OK?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        980,
-        220
+        1056,
+        1040
       ]
     },
     {
@@ -537,13 +536,13 @@
         },
         "options": {}
       },
-      "id": "e2cfde8f-270f-49e0-8a02-9e4b3929fb70",
+      "id": "01fea3d7-3980-4a97-bdaf-1e07c9909ea9",
       "name": "Contexto con dólar del día",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1200,
-        140
+        1280,
+        960
       ]
     },
     {
@@ -596,13 +595,13 @@
         },
         "options": {}
       },
-      "id": "f8125381-2c6f-442b-946f-276a5bb82b61",
+      "id": "8c145ee5-3eff-428c-9741-1de3c2dc592f",
       "name": "Contexto con dólar de respaldo",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1200,
-        320
+        1280,
+        1136
       ]
     },
     {
@@ -625,13 +624,13 @@
         },
         "options": {}
       },
-      "id": "bd7fcc57-c46a-4648-83f7-6b07214cfb04",
+      "id": "da9304e8-c596-4269-9437-72fe8fa82ef6",
       "name": "Respuesta: mensaje inválido",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        760,
-        520
+        848,
+        1344
       ]
     },
     {
@@ -644,18 +643,18 @@
           "maxIterations": 6
         }
       },
-      "id": "eb8221c8-e335-4892-a92c-09094e4b331a",
+      "id": "44c3258f-377e-43a4-bf96-e5ddf1c1dcff",
       "name": "Agente Tronador (RAG)",
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 2.2,
       "position": [
-        1580,
-        220
+        1664,
+        1040
       ],
-      "onError": "continueErrorOutput",
       "retryOnFail": true,
       "maxTries": 2,
-      "waitBetweenTries": 2000
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -669,14 +668,20 @@
           "temperature": 0.2
         }
       },
-      "id": "11b39e47-c48e-4fd3-9a76-82ef0c04ea24",
+      "id": "a66c0f13-4dec-4ec4-91bf-a63f21ba8042",
       "name": "Claude Haiku 5.5",
       "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1.6,
       "position": [
-        1440,
-        460
-      ]
+        1520,
+        1280
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "87V0v8c0uV27yzzs",
+          "name": "Anthropic account"
+        }
+      }
     },
     {
       "parameters": {
@@ -684,13 +689,13 @@
         "sessionKey": "={{ $json.session_id }}",
         "contextWindowLength": 6
       },
-      "id": "e4c8e27b-7033-4fb7-bd23-203455593d22",
+      "id": "579b138c-f754-4c47-9991-6cc7318b2045",
       "name": "Memoria por sesión",
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.3,
       "position": [
-        1580,
-        560
+        1664,
+        1376
       ]
     },
     {
@@ -703,45 +708,56 @@
           "mode": "list",
           "cachedResultName": "documents"
         },
-        "topK": 4,
         "options": {
           "queryName": "match_documents"
         }
       },
-      "id": "4fce8c27-ac14-4c3f-a700-73948360d09a",
+      "id": "3ec85b70-a42a-4284-8de6-af0dc2670bdb",
       "name": "Buscar en base de conocimiento",
       "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
       "typeVersion": 1.3,
       "position": [
-        1740,
-        460
-      ]
+        1824,
+        1280
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "FeUmUCEbKHR66ZRu",
+          "name": "Supabase account"
+        }
+      }
     },
     {
       "parameters": {
         "modelName": "embed-multilingual-v3.0"
       },
-      "id": "74439a01-44aa-4875-a92e-1c282813ac0c",
+      "id": "ebe4392e-bcd9-4148-a79d-ec42c529eca7",
       "name": "Embeddings Cohere (consulta)",
       "type": "@n8n/n8n-nodes-langchain.embeddingsCohere",
       "typeVersion": 1,
       "position": [
-        1740,
-        620
-      ]
+        1824,
+        1440
+      ],
+      "credentials": {
+        "cohereApi": {
+          "id": "fIbqRaQ11ESqIHCN",
+          "name": "Cohere account"
+        }
+      }
     },
     {
       "parameters": {
         "schemaType": "manual",
         "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"accion\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"responder\",\n        \"derivar_ventas\",\n        \"pedir_datos\",\n        \"fuera_de_alcance\"\n      ]\n    },\n    \"respuesta_cliente\": {\n      \"type\": \"string\",\n      \"description\": \"Texto que lee el cliente\"\n    },\n    \"nivel_interes\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"alto\",\n        \"medio\",\n        \"bajo\"\n      ]\n    },\n    \"motivo\": {\n      \"type\": \"string\",\n      \"description\": \"Por qué se eligió la acción (interno)\"\n    },\n    \"datos_lead\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"nombre\": {\n          \"type\": \"string\"\n        },\n        \"contacto\": {\n          \"type\": \"string\"\n        },\n        \"modelo_camioneta\": {\n          \"type\": \"string\"\n        },\n        \"producto_interes\": {\n          \"type\": \"string\"\n        },\n        \"provincia\": {\n          \"type\": \"string\"\n        }\n      },\n      \"required\": [\n        \"nombre\",\n        \"contacto\",\n        \"modelo_camioneta\",\n        \"producto_interes\",\n        \"provincia\"\n      ]\n    }\n  },\n  \"required\": [\n    \"accion\",\n    \"respuesta_cliente\",\n    \"nivel_interes\",\n    \"motivo\",\n    \"datos_lead\"\n  ]\n}"
       },
-      "id": "22171ceb-0a82-4b00-8463-c8cd426671ee",
+      "id": "b4e20ca3-58f0-43b6-9d33-c30472733318",
       "name": "Formato de salida (JSON)",
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        1920,
-        460
+        2000,
+        1280
       ]
     },
     {
@@ -770,13 +786,13 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "928290f7-e521-44ff-8b72-f16e1bd9d3e6",
+      "id": "8b06eee4-384f-4382-8e9d-23cd8bf02b89",
       "name": "¿Salida del agente válida?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2260,
-        220
+        2336,
+        1040
       ]
     },
     {
@@ -811,13 +827,13 @@
         },
         "options": {}
       },
-      "id": "4865ce3f-5a8e-43e4-abd2-30ae964eadb9",
+      "id": "78e698ec-168a-48b4-aa9a-af160b7dca88",
       "name": "Respaldo: derivar a una persona",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2500,
-        700
+        2576,
+        1520
       ]
     },
     {
@@ -924,13 +940,13 @@
         },
         "options": {}
       },
-      "id": "c0d5638f-370e-4d3f-8606-c05269bdc07d",
+      "id": "862f043e-1742-4486-a60c-21f0a32e3601",
       "name": "Decidir acción",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        2500,
-        200
+        2576,
+        1024
       ]
     },
     {
@@ -1019,13 +1035,13 @@
         },
         "options": {}
       },
-      "id": "3f44766f-b4f0-404c-b439-a1d21908a93e",
+      "id": "5b994b52-e93c-4c75-bab7-55a181408b02",
       "name": "Datos del lead para ventas",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2760,
-        60
+        2848,
+        880
       ]
     },
     {
@@ -1114,19 +1130,17 @@
         },
         "options": {}
       },
-      "id": "bcd81699-a49b-48f5-88ed-2c4e8ee5b095",
+      "id": "26f5c7b7-7131-41b5-8caa-b2ae8b1e8d26",
       "name": "Datos del incidente",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2760,
-        700
+        2848,
+        1520
       ]
     },
     {
       "parameters": {
-        "resource": "row",
-        "operation": "insert",
         "dataTableId": {
           "__rl": true,
           "value": "consultas_tronador_demo",
@@ -1142,13 +1156,13 @@
         },
         "options": {}
       },
-      "id": "0be08978-c356-4687-b553-b0d349f78cad",
+      "id": "93e14abe-1cd5-4524-a1e7-c70ff08838b1",
       "name": "Registrar en tabla de consultas",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        3000,
-        380
+        3088,
+        1200
       ]
     },
     {
@@ -1177,13 +1191,13 @@
         },
         "options": {}
       },
-      "id": "aaa602ac-2d71-4fc9-998e-b4a2f5a31cfb",
+      "id": "fcb53172-6688-4787-b012-25cb373b6420",
       "name": "Preparar respuesta",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3220,
-        240
+        3296,
+        1056
       ]
     },
     {
@@ -1212,13 +1226,13 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "3b865860-f415-4694-924b-91f6dfed3cc6",
+      "id": "47775f43-8b1d-41f4-8841-999dd3bb0004",
       "name": "¿Vino del formulario?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3440,
-        240
+        3520,
+        1056
       ]
     },
     {
@@ -1229,13 +1243,13 @@
           "responseCode": "={{ $json.accion === 'mensaje_invalido' ? 400 : 200 }}"
         }
       },
-      "id": "d5d845ca-b857-4fea-adf8-df11d2cda9c8",
+      "id": "30395f66-3290-4fe4-9c10-efb53892a169",
       "name": "Responder al formulario",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        3680,
-        140
+        3760,
+        960
       ]
     },
     {
@@ -1252,16 +1266,17 @@
         },
         "options": {}
       },
-      "id": "ab3326c6-6130-49d4-bb6b-6d1d735e250b",
+      "id": "65667f3b-973a-49be-af34-a855e1671faa",
       "name": "Respuesta al chat",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3680,
-        380
+        3760,
+        1200
       ]
     }
   ],
+  "pinData": {},
   "connections": {
     "Indexar base de conocimiento": {
       "main": [
@@ -1650,9 +1665,17 @@
       ]
     }
   },
+  "active": false,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "binaryMode": "separate"
   },
-  "pinData": {},
-  "active": false
+  "versionId": "763d98e4-2b72-4880-858d-2451c1bb2d7f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e27f566d568905fe8579a2d0c8b72b9456f6788c7b64d85b0823578ce7d5b9c5"
+  },
+  "nodeGroups": [],
+  "id": "y3cQkv67RVCDWc57",
+  "tags": []
 }

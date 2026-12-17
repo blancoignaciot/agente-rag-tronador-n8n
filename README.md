@@ -191,9 +191,19 @@ Además del system prompt, el agente recibe en cada consulta el canal, el nombre
 
 ## 8. Ejecuciones de prueba
 
-Conversación en el chat de prueba (simula WhatsApp):
+Prueba en n8n Cloud con Claude Haiku 5.5, Cohere y Supabase reales, desde el chat de prueba (simula WhatsApp). Los datos del cliente son inventados.
 
-![Ejecución exitosa en el chat](capturas/ejecucion_chat.png)
+**Mensaje 1, consulta de precio:** el agente busca en la base de conocimiento y responde con el precio exacto de la lista (acción `responder`).
+
+![Chat: consulta de precio](capturas/chat_1_precio.png)
+
+**Mensaje 2, intención de compra:** el agente recuerda la camioneta y el hard top del mensaje anterior (memoria por sesión), busca el precio del roof rack, no inventa plazos de colocación y deriva a ventas con el teléfono del cliente (acción `derivar_ventas`).
+
+![Chat: derivación a ventas](capturas/chat_2_derivacion.png)
+
+Recorrido de esa ejecución en el canvas: entrada por el chat, validación, dólar del día obtenido de DolarAPI, agente con sus herramientas, salida válida, Switch en `derivar_ventas`, registro del lead en la tabla y respuesta al chat.
+
+![Ejecución exitosa en el canvas](capturas/ejecucion_canvas.png)
 
 Lead registrado para ventas en la tabla de n8n:
 
@@ -201,9 +211,9 @@ Lead registrado para ventas en la tabla de n8n:
 
 ## 9. Cómo reproducirlo
 
-1. **Supabase:** crear un proyecto y ejecutar `supabase/setup.sql` en el SQL Editor.
+1. **Supabase:** crear un proyecto y ejecutar `supabase/setup.sql` en el SQL Editor (crea la tabla, la función de búsqueda, los permisos para la clave secreta y activa RLS).
 2. **Claves:** API key de Anthropic (console.anthropic.com) y API key de prueba de Cohere (dashboard.cohere.com).
-3. **n8n:** importar `workflow-agente-rag-tronador.json` y crear tres credenciales: Anthropic, Cohere y Supabase (Project URL + service role key).
+3. **n8n:** importar `workflow-agente-rag-tronador.json` y crear tres credenciales: Anthropic, Cohere y Supabase (Host `https://<proyecto>.supabase.co` + clave secreta `sb_secret_...`).
 4. **Ingesta:** ejecutar una vez el nodo "Indexar base de conocimiento".
 5. **Probar:** abrir el chat de prueba o publicar el workflow y llamar al webhook (ver `pruebas/casos_de_prueba.md`).
 
